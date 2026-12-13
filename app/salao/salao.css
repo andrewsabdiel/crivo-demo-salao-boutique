@@ -1,0 +1,249 @@
+/*
+ * Estilos exclusivos da demonstração do salão.
+ * Tailwind entra só com tema + utilidades (sem o reset global) e varre apenas esta pasta,
+ * para não interferir no restante da landing. O reset necessário fica escopado em .salao-root.
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" source(none);
+@source "./";
+
+/* Paleta: 0C0420 · 5D3C64 · 7B466A · 9F6496 · D391B0 · BA6E8F */
+@theme inline {
+  --color-ink: #0c0420;
+  --color-deep: #1a0d2e;
+  --color-plum-900: #2a1640;
+  --color-plum-800: #3b2350;
+  --color-plum-700: #5d3c64;
+  --color-plum-600: #7b466a;
+  --color-mauve: #9f6496;
+  --color-rose: #d391b0;
+  --color-rose-deep: #ba6e8f;
+  --color-blush: #edcfdf;
+  --color-blush-deep: #e6bfd3;
+  --color-paper: #f8edf3;
+  --color-mist: #f0e6ee;
+  --color-lilac: #c2aec6;
+  --color-lilac-soft: #dcc3d6;
+
+  --font-display: var(--font-bodoni), "Bodoni Moda", "Didot", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---- reset escopado (equivale ao preflight do Tailwind, só dentro do salão) ----
+   :where() mantém a especificidade em zero, para as utilidades sempre vencerem o reset. */
+.salao-root {
+  background: #0c0420;
+  color: #f0e6ee;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+:where(.salao-root) *,
+:where(.salao-root) ::before,
+:where(.salao-root) ::after {
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+  border-color: currentColor;
+}
+:where(.salao-root) :is(h1, h2, h3, h4, h5, h6) {
+  font-size: inherit;
+  font-weight: inherit;
+  font-family: inherit;
+  letter-spacing: normal;
+}
+:where(.salao-root) :is(ul, ol) {
+  list-style: none;
+}
+:where(.salao-root) :is(img, svg, video) {
+  display: block;
+  vertical-align: middle;
+}
+:where(.salao-root) :is(img, video) {
+  max-width: 100%;
+  height: auto;
+}
+:where(.salao-root) :is(button, input, select, textarea) {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: transparent;
+  border-radius: 0;
+}
+:where(.salao-root) button {
+  cursor: pointer;
+}
+:where(.salao-root) :disabled {
+  cursor: default;
+}
+:where(.salao-root) a {
+  color: inherit;
+  text-decoration: none;
+}
+.salao-root [id] {
+  scroll-margin-top: 8.5rem;
+}
+
+/* Celular: o cabeçalho fixo é mais baixo, e os títulos em caixa alta com acento (Ã, Ç, Ó)
+   se sobrepõem com o entrelinha apertado (0.92–0.95) usado no desktop. */
+@media (max-width: 639px) {
+  .salao-root [id] {
+    scroll-margin-top: 6.5rem;
+  }
+  .salao-root h2.font-display {
+    line-height: 1.04;
+  }
+}
+.salao-root ::selection {
+  background: #d391b0;
+  color: #0c0420;
+}
+.salao-root :focus-visible {
+  outline: 2px solid #d391b0;
+  outline-offset: 3px;
+}
+
+/* Lenis (rolagem suave) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Vidro escuro (cards sobre imagem) */
+.salao-root .glass {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(243, 200, 224, 0.16);
+}
+
+/* ---- Luz cinematográfica ----
+   A luz "vem" das luminárias do hero: sempre do alto à direita, quente (champanhe #f2d3b3),
+   caindo para o ameixa. Camadas puramente decorativas: nunca recebem clique. */
+.salao-root {
+  --light-warm: 242 211 179;
+}
+
+/* Granulação de filme fixa sobre a página (abaixo dos modais, que usam z-50). */
+.salao-root .cine-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Vinheta suave nas bordas da tela. */
+.salao-root .cine-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  pointer-events: none;
+  background: radial-gradient(ellipse 120% 95% at 55% 40%, transparent 58%, rgb(5 2 14 / 0.42) 100%);
+}
+
+/* Luz principal de uma seção: do alto à direita. */
+.salao-root .key-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 38% at 88% 0%, rgb(var(--light-warm) / 0.2) 0%, rgb(211 145 176 / 0.09) 42%, transparent 72%);
+  mix-blend-mode: screen;
+}
+.salao-root .key-light--soft {
+  background: radial-gradient(ellipse 70% 30% at 85% 4%, rgb(255 236 214 / 0.55) 0%, transparent 70%);
+  mix-blend-mode: soft-light;
+}
+
+/* Feixe de luz diagonal, quase invisível. */
+.salao-root .light-beam {
+  position: absolute;
+  pointer-events: none;
+  transform: rotate(24deg);
+  transform-origin: top;
+  background: linear-gradient(180deg, rgb(var(--light-warm) / 0.16) 0%, rgb(var(--light-warm) / 0.04) 55%, transparent 100%);
+  filter: blur(14px);
+  mix-blend-mode: screen;
+  animation: salao-beam 10s ease-in-out infinite;
+}
+@keyframes salao-beam {
+  0%, 100% { opacity: 0.7; transform: rotate(24deg) translateX(0); }
+  50% { opacity: 1; transform: rotate(24deg) translateX(-10px); }
+}
+
+/* Brilho sobre uma lâmpada da foto, oscilando como chama. */
+.salao-root .lamp-bloom {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(255 226 180 / 0.85) 0%, rgb(255 190 130 / 0.32) 40%, transparent 70%);
+  filter: blur(6px);
+  mix-blend-mode: screen;
+  animation: salao-flame 4.6s ease-in-out infinite;
+}
+@keyframes salao-flame {
+  0%, 100% { opacity: 0.9; }
+  35% { opacity: 0.7; }
+  60% { opacity: 1; }
+  80% { opacity: 0.8; }
+}
+
+/* Correção de cor das fotos: realces âmbar, sombras ameixa. */
+.salao-root .graded {
+  filter: contrast(1.1) saturate(0.9) sepia(0.12);
+}
+
+/* Card iluminado de cima: fio de luz no topo e reflexo quente. */
+.salao-root .lit-card {
+  position: relative;
+  isolation: isolate;
+  border-top-color: rgb(var(--light-warm) / 0.42) !important;
+  box-shadow: inset 0 1px 0 rgb(255 230 200 / 0.12), 0 18px 40px rgb(0 0 0 / 0.45);
+}
+.salao-root .lit-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(ellipse 110% 50% at 75% 0%, rgb(var(--light-warm) / 0.13), transparent 60%);
+}
+.salao-root .lit-paper {
+  background-image: linear-gradient(180deg, #fff6ee 0%, #f8edf3 40%, #f0dfe9 100%);
+  box-shadow: inset 0 1px 0 #fff, 0 -6px 30px rgb(var(--light-warm) / 0.16), 0 18px 36px rgb(0 0 0 / 0.45);
+}
+
+/* Texto que recebe a luz (reflexo dourado-rosado). */
+.salao-root .lit-text {
+  background: linear-gradient(100deg, #d391b0 0%, #e6bfd3 30%, #f6dcc0 62%, #e6bfd3 82%, #ba6e8f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 18px rgb(242 190 140 / 0.28));
+}
+
+/* Botão principal com brilho. */
+.salao-root .glow-button {
+  background-image: linear-gradient(180deg, #f6dcc0 0%, #e6bfd3 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 0 28px rgb(242 190 150 / 0.35), 0 10px 24px rgb(0 0 0 / 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .salao-root .light-beam,
+  .salao-root .lamp-bloom {
+    animation: none;
+  }
+}
